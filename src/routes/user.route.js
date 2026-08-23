@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import multer from 'multer';
 import { upload_invoice ,get_invoices} from "../controllers/prescription.controller.js";
+import {generate_csv} from "../controllers/Csvgenerator.js";
 
 const router = Router();
 
@@ -15,4 +16,6 @@ const upload = multer({
 router.post("/upload", upload.single('img'), upload_invoice);
 // GET route for searching with filters
 router.get("/invoices", get_invoices);
+
+router.post("/generate-csv", generate_csv);
 export default router;
